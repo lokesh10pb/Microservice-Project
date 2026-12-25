@@ -6,7 +6,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh 'docker build --platform linux/amd64 -t lucky730/productcatalogservice:$(git rev-parse HEAD) .'
+                        sh 'docker build --platform linux/amd64 -t lucky730/productcatalogservice:latest .'
                     }
                 }
             }
@@ -16,7 +16,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh 'docker push lucky730/productcatalogservice:$(git rev-parse HEAD)'
+                        sh 'docker push lucky730/productcatalogservice:latest'
                     }
                 }
             }
