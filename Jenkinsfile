@@ -6,7 +6,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh 'docker build --platform linux/amd64 -t lucky730/loadgenerator:$(git rev-parse HEAD) .'
+                        sh 'docker build --platform linux/amd64 -t lucky730/loadgenerator:latest .'
                     }
                 }
             }
@@ -16,7 +16,7 @@ pipeline {
             steps {
                 script {
                     withDockerRegistry(credentialsId: 'docker-cred', toolName: 'docker') {
-                        sh 'docker push lucky730/loadgenerator:$(git rev-parse HEAD)'
+                        sh 'docker push lucky730/loadgenerator:latest'
                     }
                 }
             }
