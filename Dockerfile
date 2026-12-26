@@ -12,15 +12,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM python:3.10.8-slim@sha256:49749648f4426b31b20fca55ad854caa55ff59dc604f2f76b57d814e0a47c181 as base
+FROM python:3.10.22-slim-bookworm@sha256:5be5aaecb962a41567bc8041f1e9e3432cb085b037fe057f9a562630b2e4b370 AS base
 
-FROM base as builder
+FROM base AS builder
 
-RUN sed -i \
-        -e 's|http://deb.debian.org/debian-security|https://security.debian.org/debian-security|g' \
-        -e 's|http://deb.debian.org/debian|https://deb.debian.org/debian|g' \
-        /etc/apt/sources.list \
-    && apt-get -qq update \
+RUN sed -i 's|http://deb.debian.org/|https://deb.debian.org/|g' /etc/apt/sources.list.d/debian.sources \
+    && apt-get update \
     && apt-get install -y --no-install-recommends \
         wget g++ \
     && rm -rf /var/lib/apt/lists/*
@@ -35,7 +32,7 @@ RUN wget -qO/bin/grpc_health_probe https://github.com/grpc-ecosystem/grpc-health
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
-FROM base as without-grpc-health-probe-bin
+FROM base AS without-grpc-health-probe-bin
 # Enable unbuffered logging
 ENV PYTHONUNBUFFERED=1
 
